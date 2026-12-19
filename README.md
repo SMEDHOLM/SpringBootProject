@@ -33,11 +33,18 @@ The application settings are located in `src/main/resources/application.properti
 
 ```properties
 server.port=8082
-spring.mongodb.uri=<your-mongodb-uri>
-spring.mongodb.database=springboot
+spring.mongodb.uri=${MONGODB_URI:mongodb://localhost:27017}
+spring.mongodb.database=${MONGODB_DATABASE:springboot}
 ```
 
-Replace the MongoDB URI with the connection string for your own database before running the application. Avoid committing real database credentials to source control.
+Set the MongoDB connection details through environment variables. Do not commit database credentials to source control.
+
+On Windows PowerShell:
+
+```powershell
+$env:MONGODB_URI="mongodb://localhost:27017"
+$env:MONGODB_DATABASE="springboot"
+```
 
 ## Running the Application
 
