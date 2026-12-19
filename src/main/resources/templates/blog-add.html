@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Add post</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+<body>
+  <header th:replace="~{header :: header}"></header>
+  <main class="container mt-5 mb-5">
+    <article>
+      <h1>Adding post</h1>
+      <form th:action="@{/blog/add}" method="post" >
+        <input type="text" name="title" placeholder="Title" class="form-control mb-2" ><br>
+        <input type="text" name="imageUrl" placeholder="Image URL" class="form-control mb-2"><br>
+        <input type="text" name="tags" placeholder="Tags (comma-separated)" class="form-control mb-2"><br>
+        <textarea name="text" placeholder="Text" class="form-control mb-2" required></textarea><br>
+        <button type="submit" class="btn btn-success">Add Post</button>
+
+      </form>
+    </article>
+  </main>
+  <footer th:replace="~{footer :: footer}"></footer>
+</body>
+</html>

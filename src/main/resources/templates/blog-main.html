@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title th:text="${title}">Welcome</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <style>
+    .blog-post-image {
+      width: 100%;
+      height: clamp(18rem, 56.25vw, 36rem);
+      object-fit: contain;
+      background-color: #212529;
+    }
+  </style>
+</head>
+<body>
+    <header th:replace="~{header :: header}"></header>
+    
+    <main role="main">
+        <div class = "container mt-5" style="text-align: center;">
+            <h1>Blog</h1>
+            <div th:each="el : ${posts}" class="alert alert-info mt-2">
+              <h3 th:text="${el.title}"></h3>
+              <img th:if="${el.imageUrl != null and !#strings.isEmpty(el.imageUrl)}" th:src="${el.imageUrl}" class="blog-post-image mb-2" th:alt="${el.title}"><br>
+              <div th:each="tag : ${el.tags}" class="badge bg-secondary me-1">
+                <span th:text="|#${tag}|"></span>
+              </div>
+              <a th:href="@{/blog/{id}(id=${el.id})}">Read More</a>
+            </div>
+        </div>
+
+      <footer th:replace="~{footer :: footer}"></footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>
